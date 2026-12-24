@@ -1,34 +1,23 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 
-import Hero2 from '~/components/widgets/Hero2.astro';
-import Timeline from '~/components/widgets/Timeline.astro';
 import Publications from '~/components/widgets/Publications.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
-import Headline from '~/components/ui/Headline.astro';
-import SocialLinks from '~/components/ui/SocialLinks.astro';
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 
 import { Content as About } from '~/data/about.md';
 import { SITE, METADATA, I18N } from 'astrowind:config';
 import { profile, publications } from '~/utils/academic';
-import { inline } from '~/utils/inline';
-import { getPermalink, getAsset } from '~/utils/permalinks';
-import type { CallToAction as Action } from '~/types';
+import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
   title: `${profile.name} — ${profile.interests.join(' and ')}`,
   ignoreTitleTemplate: true,
 };
 
-// "Commutative Algebra · Combinatorics" on one line; one interest per line on narrow phones.
-const tagline = profile.interests
-  .map((interest) => `<span class="whitespace-nowrap">${interest}</span>`)
-  .join('<span class="hidden sm:inline mx-[0.35em]">·</span><br class="sm:hidden" />');
-
-const cvAction: Action[] = profile.cv
-  ? [{ text: 'Download CV', href: getAsset(profile.cv), target: '_blank', icon: 'tabler:download' }]
-  : [];
+// Links listed under the photo.
+const links = [{ label: profile.email, href: `mailto:${profile.email}`, icon: 'tabler:mail' }, ...profile.links];
 
 // Structured data for search engines, built from src/config.yaml and src/data/profile.yaml.
 const personId = `${SITE?.site}/#person`;
@@ -60,49 +49,44 @@ const structuredData = [
 <Layout metadata={metadata}>
   <StructuredData slot="head" schema={structuredData} />
 
-  <!-- Hero2 Widget ****************** -->
+  <!-- Profile column on the left, the text of src/data/about.md on the right -->
 
-  <Hero2
-    id="hero"
-    tagline={tagline}
-    title={profile.name}
-    subtitle={`${profile.role}, ${profile.affiliation}`}
-    actions={[{ variant: 'primary', text: 'Research', href: getPermalink('/research') }, ...cvAction]}
-    image={{ src: '~/assets/images/dharm-veer.jpeg', alt: `Portrait of ${profile.name}` }}
-  >
-    <Fragment slot="content">
-      <SocialLinks
-        class="mt-8 justify-center lg:justify-start"
-        links={[{ label: profile.email, href: `mailto:${profile.email}`, icon: 'tabler:mail' }, ...profile.links]}
+  <section class="mx-auto max-w-7xl px-4 py-10 md:flex md:gap-12 md:px-6 md:py-14">
+    <aside class="mb-10 flex-none text-center md:mb-0 md:w-48 md:text-left">
+      <h1 class="mb-4 font-heading text-2xl font-bold tracking-tight text-heading">{profile.name}</h1>
+      <Image
+        src="~/assets/images/dharm-veer.jpeg"
+        alt={`Portrait of ${profile.name}`}
+        class="mx-auto w-48 rounded-md md:mx-0"
+        width={384}
+        height={384}
+        widths={[192, 384]}
+        sizes="192px"
+        loading="eager"
+        fetchpriority="high"
+        format="webp"
       />
-    </Fragment>
-  </Hero2>
+      <ul class="mt-5 inline-flex list-none flex-col gap-2.5 text-left text-sm">
+        {
+          links.map(({ label, href, icon }) => (
+            <li>
+              <a class="inline-flex items-center gap-2 text-muted hover:text-primary dark:hover:text-white" href={href}>
+                {icon && <Icon name={icon} class="h-4 w-4 flex-none" />}
+                <span>{label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
 
-  <!-- About: the text of src/data/about.md ****************** -->
-
-  <section id="about" class="relative scroll-mt-[72px]">
-    <div class="absolute inset-0 -z-[1] bg-blue-50 pointer-events-none dark:bg-transparent" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-3xl px-4 py-12 text-default md:px-6 md:py-16 lg:py-20">
-      <Headline title="About me" classes={{ container: 'max-w-3xl text-left md:mx-0 mb-6 md:mb-8' }} />
-      <div
-        class="prose prose-lg max-w-none dark:prose-invert prose-a:text-primary prose-a:decoration-primary/30 prose-a:underline-offset-2 hover:prose-a:decoration-primary dark:prose-a:text-blue-400"
-      >
-        <About />
-      </div>
+    <div
+      id="about"
+      class="prose prose-lg min-w-0 max-w-none flex-1 dark:prose-invert prose-a:text-primary prose-a:decoration-primary/30 prose-a:underline-offset-2 hover:prose-a:decoration-primary dark:prose-a:text-blue-400"
+    >
+      <About />
     </div>
   </section>
-
-  <!-- Timeline Widget ****************** -->
-
-  <Timeline
-    id="positions"
-    title="Positions and education"
-    items={profile.timeline.map(({ current, description, ...item }) => ({
-      ...item,
-      description: inline(description),
-      highlight: current,
-    }))}
-  />
 
   <!-- Publications Widget ****************** -->
 
@@ -116,15 +100,4 @@ const structuredData = [
       <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
     </Fragment>
   </Publications>
-
-  <!-- CallToAction Widget *********** -->
-
-  <CallToAction
-    title="Curriculum vitae"
-    subtitle="Positions, publications, talks and teaching in one document."
-    actions={[
-      ...cvAction.map((action): Action => ({ ...action, variant: 'primary' })),
-      { text: 'Contact', href: getPermalink('/contact') },
-    ]}
-  />
 </Layout>

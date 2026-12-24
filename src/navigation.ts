@@ -1,4 +1,4 @@
-import { getPermalink, getAsset } from './utils/permalinks';
+import { getPermalink } from './utils/permalinks';
 import { profile } from './utils/academic';
 
 export const headerData = {
@@ -16,32 +16,13 @@ export const headerData = {
       href: getPermalink('/contact'),
     },
   ],
-  actions: profile.cv ? [{ text: 'CV', href: getAsset(profile.cv), target: '_blank', icon: 'tabler:download' }] : [],
+  // Buttons at the right end of the header, e.g. [{ text: 'CV', href: '/CV.pdf' }]
+  actions: [],
 };
 
 export const footerData = {
-  links: [
-    {
-      title: 'Site',
-      links: [
-        { text: 'Home', href: getPermalink('/') },
-        { text: 'Research', href: getPermalink('/research') },
-        { text: 'Academic Activities', href: getPermalink('/activities') },
-        { text: 'Contact', href: getPermalink('/contact') },
-      ],
-    },
-    {
-      title: 'Profiles',
-      links: profile.links.map(({ label, href }) => ({ text: label, href })),
-    },
-    {
-      title: 'Documents',
-      links: [
-        ...(profile.cv ? [{ text: 'Curriculum vitae (PDF)', href: getAsset(profile.cv) }] : []),
-        { text: 'PhD thesis (PDF)', href: 'https://libarchive.cmi.ac.in/theses/dharmveer_math2023.pdf' },
-      ],
-    },
-  ],
+  // Link columns above the copyright line. Empty: the footer is just the copyright line and the icons.
+  links: [],
   secondaryLinks: [],
   socialLinks: [
     { ariaLabel: 'Email', icon: 'tabler:mail', href: `mailto:${profile.email}` },

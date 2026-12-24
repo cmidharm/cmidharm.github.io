@@ -4,7 +4,14 @@ import profileSource from '~/data/profile.yaml?raw';
 import publicationsSource from '~/data/publications.yaml?raw';
 import activitiesSource from '~/data/activities.yaml?raw';
 
+import { readBibtex } from '~/utils/bibtex';
 import type { Activity, Profile, Publication } from '~/types';
+
+// Optional: when src/data/publication.bib (a BibTeX file) exists, the Research page is written from it
+// and publications.yaml is not used.
+const bibtexSource = Object.values(
+  import.meta.glob<string>('/src/data/publication.bib', { query: '?raw', import: 'default', eager: true })
+)[0];
 
 /**
  * Reads the YAML files in `src/data/` once per build and hands them to the
@@ -59,12 +66,23 @@ export const profile: Profile = {
   timeline: list('profile.yaml', profileData, 'timeline', ['title']),
 };
 
-const publicationsData = read('publications.yaml', publicationsSource);
-
-export const publications = {
-  published: list<Publication>('publications.yaml', publicationsData, 'published', ['title']),
-  submitted: list<Publication>('publications.yaml', publicationsData, 'submitted', ['title']),
+const fromYaml = () => {
+  const data = read('publications.yaml', publicationsSource);
+  return {
+    published: list<Publication>('publications.yaml', data, 'published', ['title']),
+    submitted: list<Publication>('publications.yaml', data, 'submitted', ['title']),
+  };
 };
+
+const fromBibtex = (source: string) => {
+  try {
+    return readBibtex(source, profile.name);
+  } catch (error) {
+    return fail('publication.bib', error instanceof Error ? error.message : String(error));
+  }
+};
+
+export const publications = bibtexSource ? fromBibtex(bibtexSource) : fromYaml();
 
 const activitiesData = read('activities.yaml', activitiesSource);
 
