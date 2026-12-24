@@ -1,0 +1,51 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import SocialLinks from '~/components/ui/SocialLinks.astro';
+
+import { profile } from '~/utils/academic';
+import { inline } from '~/utils/inline';
+
+const metadata = {
+  title: 'Contact',
+  description: `Office, postal address and email of ${profile.name}, ${profile.affiliation}.`,
+};
+
+const details = [
+  {
+    title: 'Email',
+    description: inline(`[${profile.email}](mailto:${profile.email})`),
+    icon: 'tabler:mail',
+  },
+  ...(profile.office ? [{ title: 'Office', description: inline(profile.office), icon: 'tabler:door' }] : []),
+  ...(profile.address.length
+    ? [
+        {
+          title: 'Postal address',
+          description: profile.address.map((line) => inline(line)).join('<br />'),
+          icon: 'tabler:map-pin',
+        },
+      ]
+    : []),
+];
+---
+
+<Layout metadata={metadata}>
+  <!-- HeroText Widget ******************* -->
+
+  <HeroText tagline="Contact" title="Contact information" />
+
+  <!-- Features2 Widget ************** -->
+
+  <Features2 id="details" columns={3} items={details} classes={{ container: 'pt-6 md:pt-8 lg:pt-10' }} />
+
+  <!-- Profile links ************** -->
+
+  <WidgetWrapper id="profiles" containerClass="max-w-3xl pt-0 md:pt-0 lg:pt-0">
+    <Headline title="Profiles" classes={{ container: 'mb-6 md:mb-8', title: 'text-2xl md:text-3xl' }} />
+    <SocialLinks class="justify-center" links={profile.links} />
+  </WidgetWrapper>
+</Layout>

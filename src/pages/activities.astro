@@ -1,0 +1,35 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import DatedList from '~/components/widgets/DatedList.astro';
+
+import { profile, activities } from '~/utils/academic';
+
+const metadata = {
+  title: 'Academic Activities',
+  description: `Research talks given by ${profile.name}, and the workshops and conferences attended.`,
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- HeroText Widget ******************* -->
+
+  <HeroText tagline="Academic activities" title="Talks, workshops and conferences" />
+
+  <!-- DatedList Widget ****************** -->
+
+  <DatedList id="talks" title="Research talks" items={activities.talks} icon="tabler:presentation" />
+
+  <!-- DatedList Widget ****************** -->
+
+  <DatedList
+    id="workshops"
+    title="Participation in workshops and conferences"
+    items={activities.workshops}
+    layout="rows"
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </DatedList>
+</Layout>

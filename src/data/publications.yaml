@@ -1,0 +1,52 @@
+# Papers on the Research page, newest first.
+#
+# To add a paper, copy an entry and edit it. Every entry needs a title; the other lines are optional:
+#   url        where the title links to
+#   coauthors  shown as "Joint work with ..."
+#   venue      journal, volume, pages, year
+#
+# Text in single quotes may contain links, written [text](https://address), and
+# LaTeX between dollar signs, written $N_p$. Write an apostrophe as two: 'Stanley''s'.
+
+published:
+  - title: 'On Cohen-Macaulay posets of dimension two and permutation graphs'
+    coauthors: 'Rizwan Jahangir'
+    venue: 'To appear in Bull. Malays. Math. Sci. Soc., 2025.'
+
+  - title: 'Green-Lazarsfeld property $N_p$ for Segre product of Hibi rings'
+    url: 'https://link.springer.com/article/10.1007/s13226-024-00725-x'
+    venue: 'To appear in Indian j. pure appl. math., 2024.'
+
+  - title: 'Cohen-Macaulay permutation graphs'
+    url: 'https://www.mscand.dk/article/view/149033'
+    coauthors: 'P. V. Cheri, Deblina Dey, Akhil K and Nirmal Kotal'
+    venue: 'Math. Scand. 130 (2024), 419–431.'
+
+  - title: 'Polyocollection ideals and primary decomposition of polyomino ideals'
+    url: 'https://www.sciencedirect.com/science/article/pii/S0021869323005884'
+    coauthors: 'Carmelo Cisto and Francesco Navarra'
+    venue: 'J. Algebra, Volume 641, 1 March 2024, Pages 498-529, 2024.'
+
+  - title: 'On the linearity of the syzygies of Hibi rings'
+    url: 'https://www.worldscientific.com/doi/abs/10.1142/S0219498824502086?journalCode=jaa'
+    venue: 'J. Algebra Appl., Vol. 23, No. 12, 2450208 (2024).'
+
+  - title: 'The $h$-polynomial and the rook polynomial of some polyominoes'
+    url: 'https://www.combinatorics.org/ojs/index.php/eljc/article/view/v30i2p6'
+    coauthors: '[Manoj Kummini](https://www.cmi.ac.in/people/fac-profile.php?id=mkummini)'
+    venue: 'Electron. J. Combin., 30(2):P2.6, 2023.'
+
+  - title: 'The Charney-Davis conjecture for simple thin polyominoes'
+    url: 'https://www.tandfonline.com/doi/full/10.1080/00927872.2022.2140347'
+    coauthors: '[Manoj Kummini](https://www.cmi.ac.in/people/fac-profile.php?id=mkummini)'
+    venue: 'Commun. Algebra, 51(4):1654–1662, 2023.'
+
+submitted:
+  - title: 'Polyominoes and Knutson ideals'
+    coauthors: 'Mitra Koley and Nirmal Kotal'
+
+  - title: 'When are Morse resolutions polyhedral?'
+    coauthors: 'Louis Bu, Sara Faridi, Iresha Madduwe Hewalage, Thiago Holleben, Hasan Mahmood, Kyle Wang and Scott Wesley'
+
+  - title: '$t$-Young complexes and squarefree powers of $t$-path ideals'
+    coauthors: 'Francesco Navarra and Ayesha Asloob Qureshi'

@@ -1,0 +1,68 @@
+# Who you are and where to find you. Used by the home page, the contact page and the footer.
+#
+# Text in single quotes may contain links, written [text](https://address), and
+# LaTeX between dollar signs, written $N_p$. Write an apostrophe as two: 'master''s'.
+
+name: 'Dharm Veer'
+role: 'Visiting Assistant Professor'
+affiliation: 'Department of Mathematics, Purdue University'
+interests:
+  - 'Commutative Algebra'
+  - 'Combinatorics'
+
+email: 'dveer@purdue.edu'
+cv: '/CV.pdf'
+
+office: '813 MATH'
+address:
+  - 'Department of Mathematics'
+  - 'Purdue University'
+  - '150 N. University Street'
+  - 'West Lafayette'
+  - 'IN 47907-2067'
+
+# Profiles shown as buttons on the home page, in the footer and on the contact page.
+# Icons: any name from https://icon-sets.iconify.design/tabler/ (tabler:...) or
+# https://icon-sets.iconify.design/academicons/ (academicons:...).
+links:
+  - label: 'Google Scholar'
+    href: 'https://scholar.google.com/citations?user=AIc3KfsAAAAJ&hl=en'
+    icon: 'academicons:google-scholar'
+  - label: 'arXiv'
+    href: 'https://arxiv.org/a/veer_d_1.html'
+    icon: 'academicons:arxiv'
+  - label: 'ResearchGate'
+    href: 'https://www.researchgate.net/profile/Dharm_Veer2'
+    icon: 'academicons:researchgate'
+  - label: 'GitHub'
+    href: 'https://github.com/cmidharm'
+    icon: 'tabler:brand-github'
+
+# Positions and degrees on the home page, newest first.
+# "current: true" fills the marker of the position you hold now.
+timeline:
+  - date: 'Aug 2026 – present'
+    title: 'Visiting Assistant Professor'
+    description: '[Department of Mathematics](https://www.math.purdue.edu/index.html), Purdue University, West Lafayette, USA. Working with Professor [Giulio Caviglia](https://www.math.purdue.edu/~gcavigli/).'
+    icon: 'tabler:briefcase'
+    current: true
+  - date: 'May 2026 – Aug 2026'
+    title: 'Postdoctoral Fellow'
+    description: '[Sabancı University](https://www.sabanciuniv.edu/en), Istanbul, Turkey. Mentor: Professor [Ayesha Asloob Qureshi](http://myweb.sabanciuniv.edu/aqureshi/).'
+    icon: 'tabler:briefcase'
+  - date: 'May 2024 – Apr 2026'
+    title: 'AARMS Postdoctoral Fellow'
+    description: '[Dalhousie University](https://www.dal.ca/), Halifax, Canada. Mentor: Professor [Sara Faridi](https://www.mathstat.dal.ca/~faridi/).'
+    icon: 'tabler:briefcase'
+  - date: 'Nov 2022 – Apr 2024'
+    title: 'Postdoctoral Fellow'
+    description: '[Indian Institute of Technology Gandhinagar](https://iitgn.ac.in/), India.'
+    icon: 'tabler:briefcase'
+  - date: '2016 – 2023'
+    title: 'PhD in Mathematics'
+    description: '[Chennai Mathematical Institute](https://www.cmi.ac.in), Chennai, India. Advisor: Professor [Manoj Kummini](https://www.cmi.ac.in/people/fac-profile.php?id=mkummini). [PhD thesis](https://libarchive.cmi.ac.in/theses/dharmveer_math2023.pdf) on the graded minimal free resolution of Hibi rings and Hilbert series of algebras associated to polyominoes.'
+    icon: 'tabler:school'
+  - date: '2014 – 2016'
+    title: 'MSc in Mathematics'
+    description: '[Chennai Mathematical Institute](https://www.cmi.ac.in), Chennai, India.'
+    icon: 'tabler:school'

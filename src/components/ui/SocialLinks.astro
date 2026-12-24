@@ -1,0 +1,32 @@
+---
+import { Icon } from 'astro-icon/components';
+import { twMerge } from 'tailwind-merge';
+import type { ProfileLink } from '~/types';
+
+// A row of labelled profile buttons (email, Google Scholar, arXiv…).
+
+export interface Props {
+  links?: Array<ProfileLink>;
+  class?: string;
+}
+
+const { links = [], class: className = '' } = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <ul class={twMerge('flex flex-wrap gap-2 list-none', className)}>
+      {links.map(({ label, href, icon }) => (
+        <li>
+          <a
+            class="inline-flex items-center gap-1.5 rounded-full border border-gray-300 px-3.5 py-1.5 text-sm font-medium text-default transition hover:border-primary hover:text-primary dark:border-slate-600 dark:text-slate-300 dark:hover:border-slate-400 dark:hover:text-white"
+            href={href}
+          >
+            {icon && <Icon name={icon} class="h-4 w-4 flex-none" />}
+            <span>{label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

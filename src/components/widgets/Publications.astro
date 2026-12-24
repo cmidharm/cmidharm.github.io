@@ -1,0 +1,66 @@
+---
+import Button from '~/components/ui/Button.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { inline } from '~/utils/inline';
+import type { Publications as Props } from '~/types';
+
+// Numbered list of papers: title (linked when the entry has a `url`),
+// co-authors and where it appeared. Entries come from src/data/publications.yaml.
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline = await Astro.slots.render('tagline'),
+  items = [],
+  callToAction,
+
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props;
+---
+
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-4xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
+
+  <ol class="list-none divide-y divide-gray-200 dark:divide-slate-700/70" role="list">
+    {
+      items.map(({ title: itemTitle, url, coauthors, venue }, index) => (
+        <li class="flex gap-4 py-5 first:pt-0 last:pb-0 md:gap-6 md:py-6 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+          <span class="w-7 flex-none pt-0.5 text-right font-semibold tabular-nums text-primary dark:text-blue-300 md:text-lg">
+            {index + 1}.
+          </span>
+          <div class="min-w-0">
+            <h3 class="text-lg font-bold leading-snug text-heading md:text-xl">
+              {url ? (
+                <a
+                  class="underline decoration-primary/30 decoration-2 underline-offset-4 transition hover:text-primary hover:decoration-primary dark:decoration-blue-400/40 dark:hover:text-blue-300 dark:hover:decoration-blue-300"
+                  href={url}
+                  set:html={inline(itemTitle)}
+                />
+              ) : (
+                <Fragment set:html={inline(itemTitle)} />
+              )}
+            </h3>
+            {coauthors && (
+              <p class="mt-1.5 text-muted">
+                Joint work with <Fragment set:html={inline(coauthors)} />
+              </p>
+            )}
+            {venue && <p class="mt-1 text-muted" set:html={inline(venue)} />}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    callToAction && callToAction.text && callToAction.href && (
+      <div class="mt-8 flex justify-center md:mt-10">
+        <Button variant="secondary" {...callToAction} />
+      </div>
+    )
+  }
+</WidgetWrapper>

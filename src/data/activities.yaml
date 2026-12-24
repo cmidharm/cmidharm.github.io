@@ -1,0 +1,133 @@
+# Talks and events on the Academic Activities page, newest first.
+#
+# To add one, copy an entry and edit it. Every entry needs a title and a date; the other lines are optional:
+#   url    where the title links to (slides, notes, a recording, the event's website)
+#   note   a short label next to the title, such as 'Two lectures'
+#   venue  seminar or conference, institution, city
+#
+# Text in single quotes may contain links, written [text](https://address), and
+# LaTeX between dollar signs, written $N_p$. Write an apostrophe as two: 'Stanley''s'.
+
+talks:
+  - title: 'Grothendieck Quot Scheme and Dimension estimates'
+    note: 'Two lectures'
+    venue: 'Graduate Seminar series on Moduli space of sheaves, IIT Gandhinagar, Gandhinagar'
+    date: 'August–September 2023'
+
+  - title: 'On EL-shellable posets'
+    venue: 'Workshop on Cohen Macaulay simplicial complexes in graph theory, Chennai Mathematical Institute, Chennai, India'
+    date: 'July 2023'
+
+  - title: 'On Cohen-Macaulay posets of dimension 2 and permutation graphs'
+    venue: 'GANIT Seminar, IIT Gandhinagar, India'
+    date: 'March 2023'
+
+  - title: 'On Cohen-Macaulay posets of dimension 2 and permutation graphs'
+    venue: 'Conference on Commutative Algebra and Algebraic Geometry, IIT Hyderabad, India'
+    date: 'February 2023'
+
+  - title: 'Polyominoes and polyomino ideals'
+    venue: 'Graduate Seminar, IIT Gandhinagar, India'
+    date: 'January 2023'
+
+  - title: 'On the $h$-polynomial and the rook polynomial of some polyominoes'
+    venue: '[EMS Summer School on Combinatorial Commutative Algebra](https://scale.gtu.edu.tr/CCA.html), Gebze Technical University, Istanbul, Turkey'
+    date: 'August 2022'
+
+  - title: 'On Green-Lazarsfeld property $N_p$ for Hibi rings'
+    url: 'https://drive.google.com/file/d/1sSVsOFy9aV3ZR3OuK0v2dB6yuLcEoUjH/view'
+    venue: '[Virtual Commutative Algebra Seminars](https://sites.google.com/view/virtual-comm-algebra-seminar/home), IIT Bombay, Mumbai'
+    date: 'March 2022'
+
+  - title: 'On Green-Lazarsfeld property $N_p$ for Hibi rings'
+    venue: '[National symposium on mathematics and applications](https://math.iitm.ac.in/public_html/nsma/index.php?name=Home), IIT Madras, Chennai'
+    date: 'December 2021'
+
+  - title: 'On Green-Lazarsfeld property $N_p$ for Hibi rings'
+    url: 'https://www.youtube.com/watch?v=iiOLPnHLpkM'
+    venue: '4th BRICS Mathematics Conference, IISER Tiruvananthapuram, Kerala'
+    date: 'December 2021'
+
+  - title: 'On Green-Lazarsfeld property $N_p$ for Hibi rings'
+    venue: 'Research Seminar, CMI, Chennai'
+    date: 'September 2021'
+
+  - title: 'On $h$-Polynomials of Hibi rings'
+    venue: 'Online talk in webinar series, [CATGT](https://sites.google.com/site/anuragshomepage/catgt)'
+    date: 'August 2020'
+
+  - title: 'On $h$-Polynomials of Hibi rings'
+    venue: 'Research Seminar, CMI, Chennai'
+    date: 'September 2019'
+
+  - title: 'Absolute Integral Closure In Positive Characteristic'
+    venue: 'Maths PhD Research Seminar, CMI, Chennai'
+    date: 'March 2017'
+
+workshops:
+  - title: 'Workshop on Cohen Macaulay simplicial complexes in graph theory'
+    venue: 'Chennai Mathematical Institute, Chennai, India'
+    date: 'July 2023'
+
+  - title: 'Conference on Commutative Algebra and its interaction with Algebraic Geometry and Combinatorics'
+    venue: 'VIASM Hanoi, Vietnam'
+    date: 'June 2023'
+
+  - title: 'AIS School on Topics in Birational Geometry'
+    venue: 'Chennai Mathematical Institute, Chennai, India'
+    date: 'May–June 2023'
+
+  - title: 'Conference on Commutative Algebra and Algebraic Geometry'
+    venue: 'IIT Hyderabad, India'
+    date: 'February 2023'
+
+  - title: 'EMS Summer School on Combinatorial Commutative Algebra'
+    url: 'https://scale.gtu.edu.tr/CCA.html'
+    venue: 'Gebze Technical University, Istanbul, Turkey'
+    date: 'August 2022'
+
+  - title: 'A Conference on Topics in Algebraic Geometry and Commutative Algebra'
+    url: 'https://srmap.edu.in/conference-on-algebraic-geometry-and-commutative-algebra/#:~:text=July%2018%20%2D%2023%2C%202022%2C,AP%2C%20Andhra%20Pradesh%2C%20India.'
+    venue: 'SRM University-AP, Andhra Pradesh, India'
+    date: 'July 2022'
+
+  - title: 'NCM Workshop on maximal Cohen-Macaulay Modules'
+    url: 'https://www.atmschools.org/school/2022/NCMW/mcmm/application-form'
+    venue: 'Chennai Mathematical Institute, Chennai, India'
+    date: 'July 2022'
+
+  - title: '4th BRICS Mathematics Conference'
+    venue: 'IISER Tiruvananthapuram, Kerala'
+    date: 'December 2021'
+
+  - title: 'AIS School on advanced commutative algebra'
+    venue: 'IIT Kharagpur, India'
+    date: 'December 2019'
+
+  - title: 'Workshop on Hochschild Homology'
+    venue: 'Chennai Mathematical Institute, Chennai, India'
+    date: 'July 2019'
+
+  - title: 'NCM Workshop commutative algebra and algebraic geometry in positive characteristics'
+    venue: 'IIT Bombay, Mumbai, India'
+    date: 'December 2018'
+
+  - title: 'Projective Modules'
+    venue: 'IIT Bombay, Mumbai, India'
+    date: 'May–June 2018'
+
+  - title: 'AIS School on Gröbner Bases and their Applications'
+    venue: 'IIIT Delhi, New Delhi, India'
+    date: 'December 2017'
+
+  - title: 'ATM Workshop on positive Characteristic Methods in Commutative Algebra'
+    venue: 'IIT Bombay, Mumbai, India'
+    date: 'June 2017'
+
+  - title: 'Workshop on Seshadri constants'
+    venue: 'Chennai Mathematical Institute, Chennai, India'
+    date: 'February 2017'
+
+  - title: 'AIS School on commutative Algebra'
+    venue: 'Chennai Mathematical Institute, Chennai, India'
+    date: 'December 2015'

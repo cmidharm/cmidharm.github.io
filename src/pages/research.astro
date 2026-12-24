@@ -1,0 +1,48 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Publications from '~/components/widgets/Publications.astro';
+
+import { profile, publications } from '~/utils/academic';
+
+const metadata = {
+  title: 'Research',
+  description: `Published papers and preprints of ${profile.name} in ${profile.interests.join(' and ').toLowerCase()}.`,
+};
+
+const arxiv = profile.links.find(({ label }) => label.toLowerCase() === 'arxiv');
+---
+
+<Layout metadata={metadata}>
+  <!-- HeroText Widget ******************* -->
+
+  <HeroText tagline="Research" title="Papers and preprints">
+    <Fragment slot="subtitle">
+      {
+        arxiv && (
+          <>
+            My papers are on the arXiv at{' '}
+            <a
+              class="text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary dark:text-blue-400"
+              href={arxiv.href}
+            >
+              {arxiv.href.replace(/^https?:\/\//, '')}
+            </a>
+          </>
+        )
+      }
+    </Fragment>
+  </HeroText>
+
+  <!-- Publications Widget ****************** -->
+
+  <Publications id="published" title="Published and accepted papers" items={publications.published} />
+
+  <!-- Publications Widget ****************** -->
+
+  <Publications id="submitted" title="Submitted papers" items={publications.submitted}>
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Publications>
+</Layout>
