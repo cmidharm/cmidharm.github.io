@@ -5,7 +5,8 @@ import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import { inline } from '~/utils/inline';
 import type { DatedList as Props } from '~/types';
 
-// Dated academic entries (talks, workshops, conferences) from src/data/activities.yaml.
+// Dated academic entries (talks, workshops, conferences) from the CV's .tex file in src/data/, or activities.yaml.
+// `list`: a plain bulleted list, one line per entry.
 // `timeline`: each entry hangs on a vertical line, like the Timeline widget.
 // `rows`: a compact list with the date in its own column, for long lists.
 
@@ -34,7 +35,37 @@ const reveal = 'intersect-once intersect-quarter motion-safe:md:opacity-0 motion
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
 
   {
-    layout === 'rows' ? (
+    layout === 'list' ? (
+      <ul class="list-none" role="list">
+        {items.map(({ title: itemTitle, date, url, note, venue, text }) => (
+          <li class="flex gap-3 py-1.5">
+            <span class="flex-none font-bold text-primary dark:text-blue-300" aria-hidden="true">
+              •
+            </span>
+            {text ? (
+              <p class="min-w-0 text-default" set:html={inline(text)} />
+            ) : (
+              <p class="min-w-0 text-muted">
+                <span class="font-semibold text-heading">
+                  {url ? (
+                    <a class={linkClass} href={url} set:html={inline(itemTitle)} />
+                  ) : (
+                    <Fragment set:html={inline(itemTitle)} />
+                  )}
+                </span>
+                {note && <> ({note.toLowerCase()})</>}
+                {venue && (
+                  <>
+                    , <Fragment set:html={inline(venue)} />
+                  </>
+                )}
+                , {date}.
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    ) : layout === 'rows' ? (
       <ul class="mx-auto max-w-4xl list-none divide-y divide-gray-200 dark:divide-slate-700/70" role="list">
         {items.map(({ title: itemTitle, date, url, note, venue }) => (
           <li class:list={['py-4 first:pt-0 last:pb-0 md:grid md:grid-cols-[11rem_1fr] md:gap-6 md:py-5', reveal]}>

@@ -1,9 +1,13 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
 import DatedList from '~/components/widgets/DatedList.astro';
 
 import { profile, activities } from '~/utils/academic';
+
+// Tighter spacing than the template's default sections, matching the Research page.
+const compact = {
+  headline: { container: 'mb-3 md:mb-4 text-left md:mx-0 max-w-none', title: 'text-2xl md:text-2xl' },
+};
 
 const metadata = {
   title: 'Academic Activities',
@@ -12,13 +16,17 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <!-- HeroText Widget ******************* -->
-
-  <HeroText tagline="Academic activities" title="Talks, workshops and conferences" />
+  <h1 class="sr-only">Academic Activities</h1>
 
   <!-- DatedList Widget ****************** -->
 
-  <DatedList id="talks" title="Research talks" items={activities.talks} icon="tabler:presentation" />
+  <DatedList
+    id="talks"
+    title="Research talks"
+    items={activities.talks}
+    layout="list"
+    classes={{ ...compact, container: 'max-w-7xl pt-8 pb-4 md:pt-10 md:pb-5 lg:pt-10 lg:pb-5' }}
+  />
 
   <!-- DatedList Widget ****************** -->
 
@@ -26,10 +34,7 @@ const metadata = {
     id="workshops"
     title="Participation in workshops and conferences"
     items={activities.workshops}
-    layout="rows"
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </DatedList>
+    layout="list"
+    classes={{ ...compact, container: 'max-w-7xl py-6 md:py-7 lg:py-7' }}
+  />
 </Layout>

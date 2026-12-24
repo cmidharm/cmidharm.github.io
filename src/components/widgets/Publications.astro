@@ -28,7 +28,7 @@ const {
   <ol class="list-none divide-y divide-gray-200 dark:divide-slate-700/70" role="list">
     {
       items.map(({ title: itemTitle, url, coauthors, venue }, index) => (
-        <li class="flex gap-4 py-3 first:pt-0 last:pb-0 md:gap-5 md:py-3.5 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+        <li class="flex gap-4 py-1.5 first:pt-0 last:pb-0 md:gap-5 md:py-2 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
           <span class="w-7 flex-none pt-0.5 text-right font-semibold tabular-nums text-primary dark:text-blue-300 md:text-lg">
             {index + 1}.
           </span>
@@ -45,11 +45,11 @@ const {
               )}
             </h3>
             {coauthors && (
-              <p class="mt-0.5 text-muted">
+              <p class="leading-snug text-muted">
                 Joint work with <Fragment set:html={inline(coauthors)} />
               </p>
             )}
-            {venue && <p class="mt-0.5 text-muted" set:html={inline(venue)} />}
+            {venue && <p class="leading-snug text-muted" set:html={inline(venue)} />}
           </div>
         </li>
       ))

@@ -13,7 +13,7 @@ Everything you are likely to change lives in `src/data/`. Edit a file, commit, p
 | The "About me" text on the home page                                | `src/data/about.md` (Markdown, as before)                             |
 | Name, position, email, office, profile links, positions and degrees | `src/data/profile.yaml`                                               |
 | Papers on the Research page                                         | `src/data/publications.yaml`                                          |
-| Papers, from a BibTeX file instead (optional)                       | put it at `src/data/publication.bib`; it then replaces the YAML file  |
+| Papers, from a BibTeX file instead (optional)                       | put it at `src/data/publications.bib`; it then replaces the YAML file |
 | Talks, workshops and conferences                                    | `src/data/activities.yaml`                                            |
 | The CV                                                              | replace `public/CV.pdf`                                               |
 | The photo                                                           | replace `src/assets/images/dharm-veer.jpeg`                           |

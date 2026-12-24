@@ -553,12 +553,14 @@ export interface Activity {
   note?: string;
   /** Seminar or conference, institution, city. May contain [links](https://…). */
   venue?: string;
+  /** The whole entry as one line, as written in the CV. When present it is shown instead of the parts above. */
+  text?: string;
 }
 
 export interface DatedList extends Omit<Headline, 'classes'>, Widget {
   items?: Array<Activity>;
-  /** `timeline`: markers on a vertical line. `rows`: a compact table-like list with the date in its own column. */
-  layout?: 'timeline' | 'rows';
+  /** `list`: a plain bulleted list, one entry per item. `timeline`: markers on a vertical line. `rows`: the date in its own column. */
+  layout?: 'list' | 'timeline' | 'rows';
   /** Marker icon of the `timeline` layout. */
   icon?: string;
 }
