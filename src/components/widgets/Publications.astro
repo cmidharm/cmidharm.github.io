@@ -25,10 +25,10 @@ const {
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-4xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
 
-  <ol class="list-none divide-y divide-gray-200 dark:divide-slate-700/70" role="list">
+  <ol class="list-none" role="list">
     {
       items.map(({ title: itemTitle, url, coauthors, venue }, index) => (
-        <li class="flex gap-4 py-1.5 first:pt-0 last:pb-0 md:gap-5 md:py-2 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+        <li class="flex gap-4 py-1 first:pt-0 last:pb-0 md:gap-5 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
           <span class="w-7 flex-none pt-0.5 text-right font-semibold tabular-nums text-primary dark:text-blue-300 md:text-lg">
             {index + 1}.
           </span>
