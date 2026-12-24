@@ -130,6 +130,26 @@ const authors = (value = ''): string[] =>
 const sentence = (names: string[]): string =>
   names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : (names[0] ?? '');
 
+// Full names for journals whose entry has no FJOURNAL line. Add a line here for any other abbreviation.
+const FULL_NAMES: Record<string, string> = {
+  'J. Algebra Appl.': 'Journal of Algebra and its Applications',
+  'J. Algebra': 'Journal of Algebra',
+  'J. Pure Appl. Algebra': 'Journal of Pure and Applied Algebra',
+  'J. Commut. Algebra': 'Journal of Commutative Algebra',
+  'J. Algebraic Combin.': 'Journal of Algebraic Combinatorics',
+  'J. Combin. Theory Ser. A': 'Journal of Combinatorial Theory, Series A',
+  'Comm. Algebra': 'Communications in Algebra',
+  'Electron. J. Combin.': 'Electronic Journal of Combinatorics',
+  'Proc. Amer. Math. Soc.': 'Proceedings of the American Mathematical Society',
+  'Trans. Amer. Math. Soc.': 'Transactions of the American Mathematical Society',
+  'Math. Scand.': 'Mathematica Scandinavica',
+  'Collect. Math.': 'Collectanea Mathematica',
+};
+
+/** The journal's full name: the FJOURNAL line of the entry (MathSciNet writes one), else the table above, else as written. */
+const fullName = (fields: Fields, journal: string): string =>
+  clean(fields.fjournal) || FULL_NAMES[journal.replace(/\s+/g, ' ').trim()] || journal;
+
 const toPublication = (fields: Fields, self: string): Publication & { year: number } => {
   // @misc entries describe themselves in `howpublished`, e.g. {Preprint, arXiv:2609.26397v1} or {Submitted}.
   const journal = clean(fields.journal ?? fields.howpublished);
@@ -147,7 +167,7 @@ const toPublication = (fields: Fields, self: string): Publication & { year: numb
   } else if (journal) {
     venue =
       [
-        `${journal}${fields.volume ? ` ${clean(fields.volume)}` : ''}${year ? ` (${year})` : ''}`,
+        `${fullName(fields, journal)}${fields.volume ? ` ${clean(fields.volume)}` : ''}${year ? ` (${year})` : ''}`,
         fields.number ? `no. ${clean(fields.number)}` : '',
         clean(fields.pages),
       ]
