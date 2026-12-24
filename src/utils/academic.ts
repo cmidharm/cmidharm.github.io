@@ -7,10 +7,10 @@ import activitiesSource from '~/data/activities.yaml?raw';
 import { readBibtex } from '~/utils/bibtex';
 import type { Activity, Profile, Publication } from '~/types';
 
-// Optional: when src/data/publication.bib (a BibTeX file) exists, the Research page is written from it
+// Optional: when src/data/publications.bib or publication.bib (a BibTeX file) exists, the Research page is written from it
 // and publications.yaml is not used.
 const bibtexSource = Object.values(
-  import.meta.glob<string>('/src/data/publication.bib', { query: '?raw', import: 'default', eager: true })
+  import.meta.glob<string>('/src/data/publication{,s}.bib', { query: '?raw', import: 'default', eager: true })
 )[0];
 
 /**

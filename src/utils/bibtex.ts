@@ -3,7 +3,8 @@ import type { Publication } from '~/types';
 /**
  * Reads a BibTeX file (src/data/publication.bib) into the two lists of the
  * Research page. An entry goes under "Submitted papers" when its `keywords`
- * contain `preprint`; every other entry is a published paper.
+ * contain `preprint`; entries marked `preparation` are left out; every other
+ * entry is a published paper.
  *
  * Lines starting with % are ignored, except `% DOI = {…}` and `% URL = {…}`:
  * those are still used to link the title.
@@ -53,6 +54,7 @@ const clean = (value = ''): string =>
               (letter + ACCENTS[accent]).normalize('NFC')
             )
             .replace(/\\(?:i|j|ss|o|O|l|L|ae|AE|aa|AA)(?![A-Za-z])/g, (match) => LETTERS[match])
+            .replace(/\\href\s*\{[^{}]*\}/g, '')
             .replace(/\\([&%#_ ])/g, '$1')
             .replace(/---/g, '—')
             .replace(/--/g, '–')
@@ -129,7 +131,9 @@ const sentence = (names: string[]): string =>
   names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : (names[0] ?? '');
 
 const toPublication = (fields: Fields, self: string): Publication & { year: number } => {
-  const journal = clean(fields.journal);
+  // @misc entries describe themselves in `howpublished`, e.g. {Preprint, arXiv:2609.26397v1} or {Submitted}.
+  const journal = clean(fields.journal ?? fields.howpublished);
+  const href = /\\href\s*\{([^{}]+)\}/.exec(fields.howpublished ?? '')?.[1];
   const arxiv = /arXiv:\s*([\w./-]+\d)/i.exec(`${journal} ${fields.eprint ? `arXiv:${fields.eprint}` : ''}`)?.[1];
   const year = clean(fields.year);
   const note = clean(fields.note);
@@ -137,6 +141,9 @@ const toPublication = (fields: Fields, self: string): Publication & { year: numb
   let venue = '';
   if (arxiv && /arxiv/i.test(journal || 'arxiv')) {
     venue = `arXiv:${arxiv}${year ? ` (${year})` : ''}.`;
+  } else if (!fields.journal) {
+    // Already under the "Submitted papers" heading, so a bare "Submitted" adds nothing.
+    venue = /^(submitted|preprint)\.?$/i.test(journal) ? '' : journal;
   } else if (journal) {
     venue =
       [
@@ -150,7 +157,8 @@ const toPublication = (fields: Fields, self: string): Publication & { year: numb
   if (note) venue = venue ? `${venue} ${note}` : note;
 
   const doi = clean(fields.doi);
-  const url = clean(fields.url) || (doi ? `https://doi.org/${doi}` : arxiv ? `https://arxiv.org/abs/${arxiv}` : '');
+  const url =
+    clean(fields.url) || href || (doi ? `https://doi.org/${doi}` : arxiv ? `https://arxiv.org/abs/${arxiv}` : '');
   const others = authors(fields.author).filter((name) => name.toLowerCase() !== self.toLowerCase());
 
   return {
@@ -163,7 +171,8 @@ const toPublication = (fields: Fields, self: string): Publication & { year: numb
 };
 
 export const readBibtex = (source: string, self: string): { published: Publication[]; submitted: Publication[] } => {
-  const entries = parseEntries(source);
+  // Entries marked `preparation` are not shown.
+  const entries = parseEntries(source).filter((fields) => !/\bpreparation\b/i.test(fields.keywords ?? ''));
   entries.forEach((fields) => {
     if (!fields.title) throw new Error(`entry "${fields.key}" has no title`);
   });
